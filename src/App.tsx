@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Ruler, Box, Percent, Maximize, ArrowRight, Calculator, Plus, Minus, Hash } from 'lucide-react';
+import { Ruler, Box, Percent, Maximize, ArrowRight, Calculator, Plus, Minus, Hash, Instagram } from 'lucide-react';
 
 type ScaleType = 'percent' | 'ratio';
 
@@ -52,10 +52,29 @@ export default function App() {
   const ratioPresets = [25, 50, 100, 200, 300, 500];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans p-4 md:p-8 flex items-center justify-center">
-      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8">
-        
-        {/* Left Column: Controls */}
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col xl:flex-row">
+      
+      {/* Mobile Top Ad */}
+      <div className="xl:hidden w-full flex justify-center p-4 bg-slate-100/50 border-b border-slate-200">
+        <div className="w-[320px] h-[100px] bg-slate-200/50 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center text-slate-400 text-sm font-medium">
+          <span>AdSense</span>
+          <span className="text-xs font-normal">Mobile Top (320x100)</span>
+        </div>
+      </div>
+
+      {/* Desktop Left Ad */}
+      <div className="hidden xl:flex w-[200px] 2xl:w-[300px] justify-center py-8 bg-slate-100/50 border-r border-slate-200">
+        <div className="w-[160px] h-[600px] sticky top-8 bg-slate-200/50 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center text-slate-400 text-sm font-medium text-center px-4">
+          <span>AdSense</span>
+          <span className="text-xs font-normal">Desktop Left (160x600)</span>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex-1 flex items-center justify-center p-4 md:p-8">
+        <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 gap-8">
+          
+          {/* Left Column: Controls */}
         <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/50 p-8 flex flex-col gap-6 border border-slate-100">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 flex items-center gap-3">
@@ -313,13 +332,40 @@ export default function App() {
             <p className="text-indigo-400 font-bold text-sm tracking-tight">
               William Sbelut Barros
             </p>
+            <a 
+              href="https://instagram.com/wsbelut_studio" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-slate-400 hover:text-pink-500 transition-colors mt-0.5"
+            >
+              <Instagram className="w-3.5 h-3.5" />
+              <span className="text-xs font-medium">@wsbelut_studio</span>
+            </a>
             <p className="text-slate-600 text-[10px] mt-1">
               © {new Date().getFullYear()} Todos os direitos reservados
             </p>
           </div>
         </div>
 
+        </div>
       </div>
+
+      {/* Desktop Right Ad */}
+      <div className="hidden xl:flex w-[200px] 2xl:w-[300px] justify-center py-8 bg-slate-100/50 border-l border-slate-200">
+        <div className="w-[160px] h-[600px] sticky top-8 bg-slate-200/50 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center text-slate-400 text-sm font-medium text-center px-4">
+          <span>AdSense</span>
+          <span className="text-xs font-normal">Desktop Right (160x600)</span>
+        </div>
+      </div>
+
+      {/* Mobile Bottom Ad */}
+      <div className="xl:hidden w-full flex justify-center p-4 bg-slate-100/50 border-t border-slate-200 mt-auto">
+        <div className="w-[320px] h-[100px] bg-slate-200/50 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center text-slate-400 text-sm font-medium">
+          <span>AdSense</span>
+          <span className="text-xs font-normal">Mobile Bottom (320x100)</span>
+        </div>
+      </div>
+
     </div>
   );
 }
