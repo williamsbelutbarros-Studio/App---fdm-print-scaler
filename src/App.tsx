@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Ruler, Box, Percent, Maximize, ArrowRight, Calculator, Plus, Minus, Hash, Instagram } from 'lucide-react';
+import AdBanner from './components/AdBanner';
 
 type ScaleType = 'percent' | 'ratio';
 
@@ -55,18 +56,16 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col xl:flex-row">
       
       {/* Mobile Top Ad */}
-      <div className="xl:hidden w-full flex justify-center p-4 bg-slate-100/50 border-b border-slate-200">
-        <div className="w-[320px] h-[100px] bg-slate-200/50 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center text-slate-400 text-sm font-medium">
-          <span>AdSense</span>
-          <span className="text-xs font-normal">Mobile Top (320x100)</span>
+      <div className="xl:hidden w-full flex justify-center p-4 bg-slate-100/50 border-b border-slate-200 min-h-[132px]">
+        <div className="w-full max-w-[320px] overflow-hidden flex items-center justify-center">
+          <AdBanner />
         </div>
       </div>
 
       {/* Desktop Left Ad */}
       <div className="hidden xl:flex w-[200px] 2xl:w-[300px] justify-center py-8 bg-slate-100/50 border-r border-slate-200">
-        <div className="w-[160px] h-[600px] sticky top-8 bg-slate-200/50 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center text-slate-400 text-sm font-medium text-center px-4">
-          <span>AdSense</span>
-          <span className="text-xs font-normal">Desktop Left (160x600)</span>
+        <div className="w-[160px] h-[600px] sticky top-8 overflow-hidden flex items-center justify-center">
+          <AdBanner />
         </div>
       </div>
 
@@ -352,17 +351,15 @@ export default function App() {
 
       {/* Desktop Right Ad */}
       <div className="hidden xl:flex w-[200px] 2xl:w-[300px] justify-center py-8 bg-slate-100/50 border-l border-slate-200">
-        <div className="w-[160px] h-[600px] sticky top-8 bg-slate-200/50 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center text-slate-400 text-sm font-medium text-center px-4">
-          <span>AdSense</span>
-          <span className="text-xs font-normal">Desktop Right (160x600)</span>
+        <div className="w-[160px] h-[600px] sticky top-8 overflow-hidden flex items-center justify-center">
+          <AdBanner />
         </div>
       </div>
 
       {/* Mobile Bottom Ad */}
-      <div className="xl:hidden w-full flex justify-center p-4 bg-slate-100/50 border-t border-slate-200 mt-auto">
-        <div className="w-[320px] h-[100px] bg-slate-200/50 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center text-slate-400 text-sm font-medium">
-          <span>AdSense</span>
-          <span className="text-xs font-normal">Mobile Bottom (320x100)</span>
+      <div className="xl:hidden w-full flex justify-center p-4 bg-slate-100/50 border-t border-slate-200 mt-auto min-h-[132px]">
+        <div className="w-full max-w-[320px] overflow-hidden flex items-center justify-center">
+          <AdBanner />
         </div>
       </div>
 
