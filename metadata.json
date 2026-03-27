@@ -1,0 +1,5 @@
+{
+  "name": "FDM Print Scaler",
+  "description": "Visual tool for scaling 3D printing parts, converting between cm and mm.",
+  "requestFramePermissions": []
+}
