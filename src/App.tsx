@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Ruler, Box, Percent, Maximize, ArrowRight, Calculator, Plus, Minus, Hash, Instagram } from 'lucide-react';
 import AdBanner from './components/AdBanner';
+import { convertLength, formatLength, type LengthUnit } from './length';
 
 type ScaleType = 'percent' | 'ratio';
 
 export default function App() {
   const [originalCm, setOriginalCm] = useState<number | ''>(10);
+  const [inputUnit, setInputUnit] = useState<LengthUnit>('cm');
   const [scaleType, setScaleType] = useState<ScaleType>('percent');
   
   // Percentage state
@@ -17,7 +19,8 @@ export default function App() {
   const [ratioDenominator, setRatioDenominator] = useState<number | ''>(100);
 
   // Calculations
-  const originalMm = originalCm === '' ? '' : originalCm * 10;
+  const originalMm = originalCm === '' ? '' : convertLength(originalCm, 'cm', 'mm');
+  const originalValue = originalCm === '' ? '' : convertLength(originalCm, 'cm', inputUnit);
   
   let scaleMultiplier = 1;
   let displayLabel = '';
@@ -34,6 +37,7 @@ export default function App() {
   
   const scaledCm = (originalCm || 0) * scaleMultiplier;
   const scaledMm = (originalMm || 0) * scaleMultiplier;
+  const scaledM = convertLength(scaledCm, 'cm', 'm');
 
   // Visualizer sizing logic
   const maxBoxSize = 240; // px
@@ -81,7 +85,7 @@ export default function App() {
               Print Scaler
             </h1>
             <p className="text-slate-500 mt-2">
-              Calcule e visualize o escalonamento de peças para impressão 3D.
+              Calcule e visualize escalas de maquetes e peças para impressão 3D.
             </p>
           </div>
 
@@ -103,34 +107,50 @@ export default function App() {
 
           {/* Original Size Input */}
           <div className="space-y-3">
-            <label className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest">
+            <label htmlFor="original-size" className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest">
               <Ruler className="w-3 h-3" />
               Medida Original
             </label>
-            <div className="flex items-center gap-4">
-              <div className="relative flex-1">
+            <div className="flex items-center justify-between gap-3">
+              <label htmlFor="input-unit" className="text-sm font-medium text-slate-600">Unidade da medida</label>
+              <select
+                id="input-unit"
+                value={inputUnit}
+                onChange={(e) => setInputUnit(e.target.value as LengthUnit)}
+                className="min-h-11 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="cm">Centímetros (cm)</option>
+                <option value="m">Metros (m)</option>
+              </select>
+            </div>
+            <div className="flex items-center gap-2 sm:gap-4">
+              <div className="relative flex-1 min-w-0">
                 <input
+                  id="original-size"
+                  aria-label={`Medida original em ${inputUnit === 'm' ? 'metros' : 'centímetros'}`}
+                  aria-describedby="unit-help"
                   type="number"
                   min="0"
-                  step="0.01"
-                  value={originalCm}
-                  onChange={(e) => setOriginalCm(e.target.value === '' ? '' : Number(e.target.value))}
+                  step="any"
+                  value={originalValue}
+                  onChange={(e) => setOriginalCm(e.target.value === '' ? '' : convertLength(Math.max(0, Number(e.target.value)), inputUnit, 'cm'))}
                   className="w-full pl-4 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xl font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium">
-                  cm
+                  {inputUnit}
                 </span>
               </div>
               <div className="flex items-center justify-center w-10 h-10 bg-slate-100 rounded-full text-slate-400 shrink-0">
                 <ArrowRight className="w-4 h-4" />
               </div>
-              <div className="relative flex-1">
+              <div className="relative flex-1 min-w-0">
                 <input
+                  aria-label="Medida original em milímetros"
                   type="number"
                   min="0"
-                  step="0.01"
-                  value={originalCm === '' ? '' : Number((originalCm * 10).toFixed(2))}
-                  onChange={(e) => setOriginalCm(e.target.value === '' ? '' : Number(e.target.value) / 10)}
+                  step="any"
+                  value={originalMm}
+                  onChange={(e) => setOriginalCm(e.target.value === '' ? '' : convertLength(Math.max(0, Number(e.target.value)), 'mm', 'cm'))}
                   className="w-full pl-4 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xl font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                 />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium">
@@ -138,6 +158,9 @@ export default function App() {
                 </span>
               </div>
             </div>
+            <p id="unit-help" className="text-xs text-slate-500">
+              1 m = 100 cm = 1.000 mm. Trocar a unidade mantém a mesma medida.
+            </p>
           </div>
 
           {/* Scale Factor Input */}
@@ -239,13 +262,19 @@ export default function App() {
               <div className="bg-white rounded-xl p-4 shadow-sm">
                 <div className="text-xs text-slate-400 font-bold uppercase mb-1">Centímetros</div>
                 <div className={`text-2xl font-bold ${scaleType === 'percent' ? (scaleSign === 1 ? 'text-indigo-700' : 'text-rose-700') : 'text-indigo-700'}`}>
-                  {scaledCm.toFixed(2)} <span className="text-sm font-medium opacity-60">cm</span>
+                  {formatLength(scaledCm)} <span className="text-sm font-medium opacity-60">cm</span>
                 </div>
               </div>
               <div className="bg-white rounded-xl p-4 shadow-sm">
                 <div className="text-xs text-slate-400 font-bold uppercase mb-1">Milímetros</div>
                 <div className={`text-2xl font-bold ${scaleType === 'percent' ? (scaleSign === 1 ? 'text-indigo-700' : 'text-rose-700') : 'text-indigo-700'}`}>
-                  {scaledMm.toFixed(2)} <span className="text-sm font-medium opacity-60">mm</span>
+                  {formatLength(scaledMm)} <span className="text-sm font-medium opacity-60">mm</span>
+                </div>
+              </div>
+              <div className="col-span-2 bg-white rounded-xl p-4 shadow-sm">
+                <div className="text-xs text-slate-500 font-bold uppercase mb-1">Metros</div>
+                <div className={`text-2xl font-bold ${scaleType === 'percent' && scaleSign === -1 ? 'text-rose-700' : 'text-indigo-700'}`}>
+                  {formatLength(scaledM)} <span className="text-sm font-medium opacity-60">m</span>
                 </div>
               </div>
             </div>
@@ -286,7 +315,7 @@ export default function App() {
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
             >
               <div className="absolute -top-6 text-slate-400 text-xs font-mono">
-                {(originalMm || 0).toFixed(2)}mm
+                {formatLength(originalValue || 0)} {inputUnit}
               </div>
             </motion.div>
 
@@ -306,7 +335,7 @@ export default function App() {
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
             >
               <div className={`absolute -bottom-6 text-xs font-mono font-bold ${scaleType === 'percent' ? (scaleSign === 1 ? 'text-indigo-300' : 'text-rose-300') : 'text-indigo-300'}`}>
-                {scaledMm.toFixed(2)}mm
+                {formatLength(scaledMm)} mm
               </div>
               
               {/* Scale indicator inside */}
